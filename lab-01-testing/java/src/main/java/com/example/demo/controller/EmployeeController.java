@@ -67,4 +67,12 @@ public class EmployeeController {
         employeeService.deleteEmployee(id);
         logger.info("Salida: void");
     }
+
+    @GetMapping("/email/{email}")
+    public Employee getEmployeeByEmail(@PathVariable String email) {
+        logger.info("Entrada: GET /api/employees/email/{}", email);
+        Employee employee = employeeService.getEmployeeByEmail(email);
+        logger.info("Salida: {}", employee);
+        return employee;
+    }
 }
